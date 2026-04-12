@@ -115,7 +115,7 @@ class TestGrader2:
         env = Task2SchemaEnv()
         env.reset()
         result = grade_task2(env)
-        assert "schema_compliance" in result.breakdown
+        assert "fix_score" in result.breakdown
         assert "blast_radius_penalty" in result.breakdown
         assert "bugs_fixed" in result.breakdown
 

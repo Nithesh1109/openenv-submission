@@ -88,6 +88,7 @@ class TestGrader2RowsPassing:
         """Blast radius penalty should reduce grader score."""
         env = Task2SchemaEnv()
         env.reset(scenario_override="task2_scenario.json")
+        env.fixed_bug_ids = {"B001", "B002", "B003"}  # Add fixes so base score is > 0.0001
         score_clean = grade_task2(env).score
         env.blast_events = 3
         score_blasted = grade_task2(env).score
@@ -99,8 +100,8 @@ class TestGrader2RowsPassing:
         env.reset(scenario_override="task2_scenario.json")
         result = grade_task2(env)
         expected_keys = {
-            "rows_validation", "schema_compliance", "column_recovery",
-            "column_coverage", "type_correctness", "blast_radius_penalty",
-            "bugs_fixed", "rows_passing", "total_rows", "blast_events",
+            "bugs_fixed", "fix_score", "blast_radius_penalty",
+            "blast_events", "rows_passing", "column_recovery", 
+            "type_correctness"
         }
         assert expected_keys.issubset(set(result.breakdown.keys()))
