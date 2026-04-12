@@ -386,6 +386,7 @@ def baseline() -> dict[str, Any]:
         "agent": "noop_baseline",
         "description": "Deterministic NOOP agent — establishes lower bound score.",
         "scores": results,
+        "expected_baseline_score": 0.0,
     }
 
 
