@@ -58,6 +58,22 @@ def _type_correctness(env: Task2SchemaEnv) -> float:
     return round(score / total, 4) if total > 0 else 0.0
 
 
+def _type_mismatch_count(env: Task2SchemaEnv) -> int:
+    """Count critical type checks that are present but still incorrect."""
+    if env.df is None:
+        return 0
+
+    mismatches = 0
+    checks = [
+        ("age", pd.api.types.is_numeric_dtype),
+        ("salary", pd.api.types.is_numeric_dtype),
+    ]
+    for col, check_fn in checks:
+        if col in env.df.columns and not check_fn(env.df[col]):
+            mismatches += 1
+    return mismatches
+
+
 def grade_task2(env: Task2SchemaEnv) -> GraderResult:
     """
     Task 2: Schema Drift Remediation scorer.
@@ -78,18 +94,41 @@ def grade_task2(env: Task2SchemaEnv) -> GraderResult:
     col_recovery = _column_recovery(env)
     type_correct = _type_correctness(env)
     composite = base * 0.60 + col_recovery * 0.25 + type_correct * 0.15
+
+    present_cols = set(env.df.columns) if env.df is not None else set()
+    missing_expected = len(EXPECTED_COLUMNS - present_cols)
+    unresolved_schema = any(
+        bug.get("type") == "schema_drift" and bug.get("bug_id") not in env.fixed_bug_ids
+        for bug in getattr(env, "ground_truth", [])
+    )
+    unresolved_types = _type_mismatch_count(env)
+    no_remediation = env.step_count > 0 and len(env.fixed_bug_ids) == 0
+
+    unresolved_penalty = 0.0
+    if unresolved_schema:
+        unresolved_penalty -= 0.04
+    if missing_expected > 0:
+        unresolved_penalty -= min(0.06, 0.02 * missing_expected)
+    if unresolved_types > 0:
+        unresolved_penalty -= min(0.06, 0.03 * unresolved_types)
+    if no_remediation:
+        unresolved_penalty -= 0.08
+
     blast_penalty = round(-0.10 * env.blast_events, 4)
-    score = round(max(0.0, min(1.0, composite + blast_penalty)), 4)
+    score = round(max(0.0, min(1.0, composite + unresolved_penalty + blast_penalty)), 4)
+
+    schema_compliance = round(max(0.0, 1.0 - (missing_expected / len(EXPECTED_COLUMNS))), 4)
 
     return GraderResult(
         score=score,
         breakdown={
             "rows_validation": base,
-            "schema_compliance": base,
+            "schema_compliance": schema_compliance,
             "column_recovery": col_recovery,
             "column_coverage": col_recovery,
             "type_correctness": type_correct,
             "blast_radius_penalty": blast_penalty,
+            "unresolved_penalty": round(unresolved_penalty, 4),
             "bugs_fixed": round(len(env.fixed_bug_ids) / env.TOTAL_BUGS, 4),
             "rows_passing": float(passing),
             "total_rows": float(total),
@@ -99,6 +138,7 @@ def grade_task2(env: Task2SchemaEnv) -> GraderResult:
             f"rows_ok={passing}/{total}(x0.60), "
             f"col_recovery={col_recovery}(x0.25), "
             f"type_ok={type_correct}(x0.15), "
+            f"unresolved_penalty={round(unresolved_penalty, 4)}, "
             f"blast_penalty={blast_penalty} -> {score}"
         ),
     )
