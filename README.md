@@ -1,7 +1,16 @@
+﻿---
+title: Openenv Submission
+emoji: 🔧
+colorFrom: red
+colorTo: yellow
+sdk: docker
+pinned: false
+---
+
 
 ---
 title: Broken Pipeline Env
-emoji: 🔧
+emoji: ðŸ”§
 colorFrom: red
 colorTo: blue
 sdk: docker
@@ -25,7 +34,7 @@ can diagnose and fix them. DataPipelineEnv fills that gap.
 
 **Progressive Discovery**: The agent cannot see bugs until it inspects.
 Unlike static environments, DataPipelineEnv requires the agent to
-investigate before it can act — just like a real engineer would.
+investigate before it can act â€” just like a real engineer would.
 
 **Blast Radius**: Wrong actions cascade. Drop the wrong column
 and downstream tables break too. The agent must understand
@@ -43,9 +52,9 @@ we planted. Scores are 100% deterministic.
 
 | Task | Difficulty | What the Agent Does | Baseline (NOOP) | Empirical Agent Score |
 |------|-----------|---------------------|-----------------|-----------------------|
-| 1 — Data Quality Audit | Easy | Find and fix nulls, type errors, duplicates | < 0.10 | 0.85 – 0.95 |
-| 2 — Schema Drift | Medium | Fix renamed columns, type changes, missing fields | < 0.80 | 0.70 – 0.85 |
-| 3 — Incident Response | Hard | Trace 5-stage pipeline, fix, PII sweep, validate | < 0.10 | 0.40 – 0.60 |
+| 1 â€” Data Quality Audit | Easy | Find and fix nulls, type errors, duplicates | < 0.10 | 0.85 â€“ 0.95 |
+| 2 â€” Schema Drift | Medium | Fix renamed columns, type changes, missing fields | < 0.80 | 0.70 â€“ 0.85 |
+| 3 â€” Incident Response | Hard | Trace 5-stage pipeline, fix, PII sweep, validate | < 0.10 | 0.40 â€“ 0.60 |
 
 ## Action Space
 
@@ -122,7 +131,7 @@ python inference.py --task 2 --seed 42
 | `/tasks` | GET | Task list with curriculum info |
 | `/reset` | POST | Start episode (accepts optional `seed` and `scenario_override` for procedural generation/static JSONs) |
 | `/step` | POST | Submit action `action_type`, `target_column`, `transformation`, `justification` |
-| `/grader` | GET | Generate detailed grading report and score 0.0–1.0 |
+| `/grader` | GET | Generate detailed grading report and score 0.0â€“1.0 |
 | `/tools` | GET | Available investigation tools |
 | `/demo` | POST | Automatically evaluate NOOP or baseline agent solve |
 | `/replay` | GET | Replay any episode step by step |
@@ -137,3 +146,4 @@ Docs: https://nidhishmg10-broken-pipeline-env.hf.space/docs
 =======
 # pipelinebnm
 >>>>>>> 8871b255e1d0b230f24337d9b4bc2596437ca8b4
+
