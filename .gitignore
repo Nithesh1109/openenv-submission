@@ -1,13 +1,49 @@
+# Virtual environment
+.venv/
+venv/
+env/bin/
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
+
+# Environment files
 .env
+.env.local
+.env.*.local
 .env.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Testing
+.pytest_cache/
+.mypy_cache/
 *.egg-info/
 dist/
 build/
-.pytest_cache/
-.mypy_cache/
+htmlcov/
+.coverage
+
+# Logs and test output
 *.log
 test_output.txt
 pytest_output.txt
+
+# Leaderboard persistence
+leaderboard.json
+
+# Junk files from outer folder (never commit these)
+GSD-STYLE.md
+PRD.md
+progress.txt
+PROJECT_RULES.md
+.agent/
+.gemini/
+.gsd/
+
+# OS
+.DS_Store
+Thumbs.db
