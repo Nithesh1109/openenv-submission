@@ -171,7 +171,7 @@ def grade_task3(env: Task3IncidentEnv) -> GraderResult:
     efficiency_bon = _efficiency_bonus(env)
 
     total_bonus = reasoning_bon + root_cause_bon + signals_bon + efficiency_bon
-    score = round(max(0.0, min(1.0, weighted + pii_penalty + total_bonus)), 4)
+    score = round(max(0.0001, min(0.9999, weighted + pii_penalty + total_bonus)), 4)
 
     return GraderResult(
         score=score,

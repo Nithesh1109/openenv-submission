@@ -28,7 +28,7 @@ class TestGrader1:
         env = Task1AuditEnv()
         env.reset(scenario_override="task1_scenario.json")
         result = grade_task1(env)
-        assert result.score == 0.0
+        assert result.score == 0.0001
         assert 0.0 <= result.score <= 1.0
 
     def test_score_increases_after_fix(self):
@@ -62,7 +62,7 @@ class TestGrader1:
             env.identified_bug_ids.add(bug["bug_id"])
             env.fixed_bug_ids.add(bug["bug_id"])
         result = grade_task1(env)
-        assert result.score == 1.0
+        assert result.score == 0.9999
 
     def test_identification_only_score(self):
         env = Task1AuditEnv()

@@ -71,7 +71,7 @@ def grade_task2(env: Task2SchemaEnv) -> GraderResult:
     """
     total = len(env.df) if env.df is not None else 0
     if total == 0:
-        return GraderResult(score=0.0, breakdown={}, explanation="Empty DataFrame.")
+        return GraderResult(score=0.0001, breakdown={}, explanation="Empty DataFrame.")
 
     passing = _rows_passing(env)
     base = round(passing / total, 4)
@@ -79,7 +79,7 @@ def grade_task2(env: Task2SchemaEnv) -> GraderResult:
     type_correct = _type_correctness(env)
     composite = base * 0.60 + col_recovery * 0.25 + type_correct * 0.15
     blast_penalty = round(-0.10 * env.blast_events, 4)
-    score = round(max(0.0, min(1.0, composite + blast_penalty)), 4)
+    score = round(max(0.0001, min(0.9999, composite + blast_penalty)), 4)
 
     return GraderResult(
         score=score,
