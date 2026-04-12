@@ -9,3 +9,5 @@ build/
 .pytest_cache/
 .mypy_cache/
 *.log
+test_output.txt
+pytest_output.txt
